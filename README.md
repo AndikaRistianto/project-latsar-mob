@@ -1,6 +1,4 @@
-# DewaKoding Project Management
-
-🎉 **Now using Filament 4!** 🎉
+## Features
 
 ![image](https://raw.githubusercontent.com/SeptiawanAjiP/dewakoding-project-management/refs/heads/main/images/image-1.png)
 ![image](https://raw.githubusercontent.com/SeptiawanAjiP/dewakoding-project-management/refs/heads/main/images/image-1a.png)
