@@ -312,7 +312,3 @@ The application sends email notifications for:
 - **Ticket Updates**: When ticket status changes
 
 **Note:** Make sure the queue worker is always running to process email notifications. Without the queue worker, emails will not be sent.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
