@@ -26,6 +26,25 @@ services:
     networks:
       - laravel-network
 
+  # # MySQL Service
+  # db:
+  #   image: mysql:8.0
+  #   container_name: laravel_db
+  #   restart: unless-stopped
+  #   environment:
+  #     MYSQL_DATABASE: ${DB_DATABASE}
+  #     MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+  #     MYSQL_PASSWORD: ${DB_PASSWORD}
+  #     MYSQL_USER: ${DB_USERNAME}
+  #     SERVICE_TAGS: dev
+  #     SERVICE_NAME: mysql
+  #   ports:
+  #     - "${DB_PORT}:3306"
+  #   volumes:
+  #     - laravel-data:/var/lib/mysql
+  #   networks:
+  #     - laravel-network
+
   # MySQL Service
   db:
     image: mysql:8.0
@@ -34,16 +53,13 @@ services:
     environment:
       MYSQL_DATABASE: ${DB_DATABASE}
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
-      MYSQL_USER: ${DB_USERNAME}
-      SERVICE_TAGS: dev
-      SERVICE_NAME: mysql
     ports:
       - "${DB_PORT}:3306"
     volumes:
       - laravel-data:/var/lib/mysql
     networks:
       - laravel-network
+
       
   # PhpMyAdmin Service
   phpmyadmin:
