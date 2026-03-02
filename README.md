@@ -1,40 +1,36 @@
 # 🚀 Project Management System
-
-A simple Project Management System built with Laravel 12 and Filament 4.  
-This application supports project management, ticket tracking, Kanban board, timeline view, epics, comments, role-based access control, and email notifications.
-
 ---
 
-## 📦 Requirements
+# 📦 Spesifikasi Sistem
 
 - PHP 8.2+
+- Laravel 12
 - Composer
 - Node.js & NPM
 - MySQL
-
----
-
-# ⚡ Installation Guide
-
-Follow all steps below to ensure the application runs properly.
+- Docker
 
 ---
 
 ## 1️⃣ Clone Repository
 
 ```bash
-git clone https://github.com/your-username/your-repository.git
-cd your-repository
+git clone https://github.com/username/nama-repository.git
+cd nama-repository
 ```
 
 ---
 
-## 2️⃣ Install Dependencies
+## 2️⃣ Install Dependency
 
 ```bash
 composer install
 npm install
 ```
+
+Penjelasan:
+- `composer install` → menginstall semua dependency PHP
+- `npm install` → menginstall dependency frontend (Vite, Tailwind, dll)
 
 ---
 
@@ -45,7 +41,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Edit `.env` file and configure your database:
+Edit file `.env` dan sesuaikan database:
 
 ```env
 DB_CONNECTION=mysql
@@ -58,26 +54,41 @@ DB_PASSWORD=
 
 ---
 
-## 4️⃣ Run Database Migration
+## 4️⃣ Migrasi Database
 
 ```bash
 php artisan migrate
-php artisan storage:link
 ```
+
+Perintah ini membuat semua tabel yang dibutuhkan aplikasi.
 
 ---
 
-## 5️⃣ Create Admin User
+## 5️⃣ Storage Link
+
+```bash
+php artisan storage:link
+```
+
+Digunakan agar file upload bisa diakses melalui browser.
+
+---
+
+## 6️⃣ Buat User Admin (WAJIB)
 
 ```bash
 php artisan make:filament-user
 ```
 
+User ini digunakan untuk login ke panel admin.
+
 ---
 
-## 6️⃣ Activate Role & Permission
+## 7️⃣ Aktifkan Role & Permission (WAJIB AGAR TOMBOL AKTIF)
 
-Required to enable role-based access control.
+Aplikasi menggunakan Filament Shield untuk Role Based Access Control.
+
+Jalankan:
 
 ```bash
 php artisan shield:setup
@@ -86,27 +97,35 @@ php artisan shield:super-admin
 php artisan shield:generate --all --option=policies
 ```
 
+Jika langkah ini dilewati:
+- Tombol bisa tidak muncul
+- Menu tidak terlihat
+- Bisa muncul error 403 Forbidden
+
 ---
 
-## 7️⃣ Compile Frontend Assets
+## 8️⃣ Compile Frontend (WAJIB AGAR UI NORMAL)
 
 ```bash
 npm run dev
 ```
 
-If this step is skipped, UI components may not work properly.
+Jika tidak dijalankan:
+- Tampilan bisa rusak
+- Komponen tidak responsif
+- Tombol tidak berfungsi normal
 
 ---
 
-## 8️⃣ Configure Queue (For Email Notifications)
+## 9️⃣ Konfigurasi Queue (WAJIB UNTUK EMAIL NOTIFIKASI)
 
-Add in `.env`:
+Tambahkan di `.env`:
 
 ```env
 QUEUE_CONNECTION=database
 ```
 
-Run:
+Lalu jalankan:
 
 ```bash
 php artisan queue:table
@@ -114,17 +133,18 @@ php artisan migrate
 php artisan queue:work
 ```
 
-Without running `queue:work`, email notifications will not be sent.
+Jika `queue:work` tidak dijalankan:
+- Email notifikasi tidak akan terkirim
 
 ---
 
-## 9️⃣ Run Application
+## 🔟 Jalankan Server
 
 ```bash
 php artisan serve
 ```
 
-Access the admin panel at:
+Akses aplikasi di:
 
 ```
 http://localhost:8000/admin
@@ -132,28 +152,93 @@ http://localhost:8000/admin
 
 ---
 
-# ✅ Common Issues
+# 🐳 Jika Menggunakan Docker
 
-| Problem | Solution |
-|----------|----------|
-| 403 Forbidden | Run `php artisan shield:super-admin` |
-| Buttons not clickable | Run `npm run dev` |
-| Email not sent | Run `php artisan queue:work` |
-| Permission not working | Run `php artisan shield:generate --all --option=policies` |
+Untuk menjalankan container:
+
+```bash
+docker compose up -d
+```
+
+Untuk menghentikan:
+
+```bash
+docker compose down
+```
 
 ---
 
-# 📌 Features
+# 🔐 Login Google (Opsional)
 
-- Project management
-- Ticket management with status tracking
-- Kanban board view
-- Timeline view
-- Epic management
-- Comment system
-- Multi-user ticket assignment
-- Role-based access control
-- Email notifications via queue
-- Google OAuth login support (optional)
+Tambahkan di `.env`:
+
+```env
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+```
+
+Redirect URI yang digunakan:
+
+```
+http://localhost:8000/auth/google/callback
+```
+
+---
+
+# 📬 Konfigurasi Email
+
+Untuk development:
+
+```env
+MAIL_MAILER=log
+```
+
+Untuk production (SMTP):
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=email@gmail.com
+MAIL_PASSWORD=app_password
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=email@gmail.com
+MAIL_FROM_NAME="Project Management System"
+```
+
+---
+
+# ⚠️ Masalah Umum & Solusi
+
+| Masalah | Solusi |
+|----------|---------|
+| 403 Forbidden | Jalankan `php artisan shield:super-admin` |
+| Tombol tidak muncul | Jalankan `php artisan shield:generate --all --option=policies` |
+| Tampilan rusak | Jalankan `npm run dev` |
+| Email tidak terkirim | Jalankan `php artisan queue:work` |
+| Error database | Pastikan `.env` sudah benar dan jalankan `php artisan migrate` |
+
+---
+
+# 📌 Catatan Penting
+
+- Tidak menggunakan `pip` karena ini bukan project Python.
+- Semua perintah utama menggunakan `composer`, `npm`, dan `php artisan`.
+- Pastikan `.env` tidak diupload ke GitHub.
+
+---
+
+# ✅ Checklist Instalasi
+
+- [ ] composer install
+- [ ] npm install
+- [ ] cp .env.example .env
+- [ ] php artisan key:generate
+- [ ] php artisan migrate
+- [ ] php artisan make:filament-user
+- [ ] php artisan shield:generate --all --option=policies
+- [ ] npm run dev
+- [ ] php artisan queue:work
+- [ ] php artisan serve
 
 ---
